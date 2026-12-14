@@ -3475,42 +3475,37 @@ body {
     animation: none;
   }
 }
-/* --- Hero CTA Buttons — matched dimensions & dark base --- */
+/* --- Hero CTA Buttons - matched dimensions, hero-bg passive, white hover --- */
 .hero-cta-group .hero-btn {
   width: 100%;
   max-width: 280px;
-  height: 56px;
+  height: 44px;
   padding: 0 1.35rem;
   box-sizing: border-box;
 }
 
-/* Dark base for both hero buttons (matches current btn-primary dark look) */
+/* Passive (light mode): hero-section background, dark border & text */
 .hero-cta-group .hero-btn.btn-primary,
 .hero-cta-group .hero-btn.hero-download {
-  background-color: var(--text-primary) !important;
-  color: var(--text-inverted) !important;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
   border: 1px solid var(--text-primary) !important;
 }
 
-/* Hover & active — white background with dark text (readable contrast) */
-.hero-cta-group .hero-btn:hover,
-.hero-cta-group .hero-btn:active {
-  background-color: #FFFFFF !important;
-  color: var(--text-primary) !important;
-  border-color: var(--text-primary) !important;
-}
-
-/* Dark theme variants */
+/* Passive (dark mode): hero-section background, white border & text */
 [data-theme="dark"] .hero-cta-group .hero-btn.btn-primary,
 [data-theme="dark"] .hero-cta-group .hero-btn.hero-download {
-  background-color: var(--text-primary) !important;
-  color: var(--text-inverted) !important;
-  border: 1px solid var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #FFFFFF !important;
 }
 
+/* Hover & active (both themes): white background, black text & border */
+.hero-cta-group .hero-btn:hover,
+.hero-cta-group .hero-btn:active,
 [data-theme="dark"] .hero-cta-group .hero-btn:hover,
 [data-theme="dark"] .hero-cta-group .hero-btn:active {
   background-color: #FFFFFF !important;
-  color: var(--text-primary) !important;
-  border-color: var(--text-primary) !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
 }
