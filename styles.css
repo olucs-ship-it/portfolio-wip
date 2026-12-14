@@ -3475,3 +3475,42 @@ body {
     animation: none;
   }
 }
+/* --- Hero CTA Buttons — matched dimensions & dark base --- */
+.hero-cta-group .hero-btn {
+  width: 100%;
+  max-width: 280px;
+  height: 56px;
+  padding: 0 1.35rem;
+  box-sizing: border-box;
+}
+
+/* Dark base for both hero buttons (matches current btn-primary dark look) */
+.hero-cta-group .hero-btn.btn-primary,
+.hero-cta-group .hero-btn.hero-download {
+  background-color: var(--text-primary) !important;
+  color: var(--text-inverted) !important;
+  border: 1px solid var(--text-primary) !important;
+}
+
+/* Hover & active — white background with dark text (readable contrast) */
+.hero-cta-group .hero-btn:hover,
+.hero-cta-group .hero-btn:active {
+  background-color: #FFFFFF !important;
+  color: var(--text-primary) !important;
+  border-color: var(--text-primary) !important;
+}
+
+/* Dark theme variants */
+[data-theme="dark"] .hero-cta-group .hero-btn.btn-primary,
+[data-theme="dark"] .hero-cta-group .hero-btn.hero-download {
+  background-color: var(--text-primary) !important;
+  color: var(--text-inverted) !important;
+  border: 1px solid var(--text-primary) !important;
+}
+
+[data-theme="dark"] .hero-cta-group .hero-btn:hover,
+[data-theme="dark"] .hero-cta-group .hero-btn:active {
+  background-color: #FFFFFF !important;
+  color: var(--text-primary) !important;
+  border-color: var(--text-primary) !important;
+}
