@@ -3612,3 +3612,18 @@ body {
 .about-section.is-collapsed .about-sidebar {
   margin-bottom: 0;
 }
+
+/* About: keep PRACTITIONER PROFILE eyebrow on one straight line */
+.about-section .section-eyebrow {
+  white-space: nowrap;
+}
+
+/* About header description (below eyebrow, culled from narrative) */
+.about-section .about-profile-description {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Collapsed About: sidebar spans full width (narrative hidden) so eyebrow + description stay on one line like other section headers */
+.about-section.is-collapsed .about-grid {
+  grid-template-columns: 1fr;
+}
