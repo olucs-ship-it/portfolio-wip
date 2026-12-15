@@ -3472,20 +3472,20 @@ body {
   box-sizing: border-box;
 }
 
-/* Passive (light mode): hero-section background, dark border & text */
+/* Passive (light mode): hero-section background, dark text, --border-light border */
 .hero-cta-group .hero-btn.btn-primary,
 .hero-cta-group .hero-btn.hero-download {
   background-color: var(--bg-primary) !important;
   color: var(--text-primary) !important;
-  border: 0.5px solid var(--text-primary) !important;
+  border: 0.5px solid var(--border-light) !important;
 }
 
-/* Passive (dark mode): hero-section background, white border & text */
+/* Passive (dark mode): hero-section background, white text, --border-light border */
 [data-theme="dark"] .hero-cta-group .hero-btn.btn-primary,
 [data-theme="dark"] .hero-cta-group .hero-btn.hero-download {
   background-color: var(--bg-primary) !important;
   color: #FFFFFF !important;
-  border: 0.5px solid #FFFFFF !important;
+  border: 0.5px solid var(--border-light) !important;
 }
 
 /* Hover & active (light mode): black background, white text & border */
@@ -3521,22 +3521,31 @@ body {
   line-height: 1;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  border: 0.5px solid var(--text-primary);
+  border: 0.5px solid var(--border-light);
   transition: all var(--transition-normal);
   z-index: 2;
 }
+/* V-shaped chevron: border-drawn, coloured via currentColor so it follows
+   the hero-CTA-matched passive/hover states of the button automatically. */
 .section-expand-btn .expand-arrow {
-  display: inline-block;
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  /* Downward V chevron, optically centred within the circle */
+  transform: translateY(-2px) rotate(45deg);
   transition: transform var(--transition-normal);
 }
 .section-expand-btn[aria-expanded="true"] .expand-arrow {
-  transform: rotate(180deg);
+  /* Upward chevron when the section is expanded */
+  transform: translateY(2px) rotate(225deg);
 }
-/* Passive (dark mode): section background, white border & arrow */
+/* Passive (dark mode): section background, white arrow, --border-light border */
 [data-theme="dark"] .section-expand-btn {
   background-color: var(--bg-primary);
   color: #FFFFFF;
-  border-color: #FFFFFF;
+  border-color: var(--border-light);
 }
 /* Hover & active (light mode): black background, white arrow & border */
 .section-expand-btn:hover,
