@@ -434,11 +434,7 @@
         ctx.fillStyle = (isDark && node.color === '#171717') ? '#F4F3EE' : node.color;
         ctx.fill();
 
-        // Label
-        ctx.font = '500 10px "Plus Jakarta Sans", sans-serif';
-        ctx.fillStyle = labelColor;
-        ctx.textAlign = 'center';
-        ctx.fillText(node.label, node.x, node.y + node.radius + 14);
+
       });
 
       requestAnimationFrame(draw);
