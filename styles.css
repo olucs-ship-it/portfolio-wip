@@ -3515,3 +3515,101 @@ body {
   color: #000000 !important;
   border-color: #000000 !important;
 }
+
+/* --- Collapsible Sections & Circular Expand Button (mirrors hero CTA states) --- */
+.section-expand-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 0.5px solid var(--text-primary);
+  transition: all var(--transition-normal);
+  z-index: 2;
+}
+.section-expand-btn .expand-arrow {
+  display: inline-block;
+  transition: transform var(--transition-normal);
+}
+.section-expand-btn[aria-expanded="true"] .expand-arrow {
+  transform: rotate(180deg);
+}
+/* Passive (dark mode): section background, white border & arrow */
+[data-theme="dark"] .section-expand-btn {
+  background-color: var(--bg-primary);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+/* Hover & active (light mode): black background, white arrow & border */
+.section-expand-btn:hover,
+.section-expand-btn:active {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+/* Hover & active (dark mode): white background, black arrow & border */
+[data-theme="dark"] .section-expand-btn:hover,
+[data-theme="dark"] .section-expand-btn:active {
+  background-color: #FFFFFF;
+  color: #000000;
+  border-color: #000000;
+}
+
+/* About section: anchor the circle at the far right of the section */
+.about-expand-anchor {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+.about-section .section-container {
+  position: relative;
+}
+.about-section .about-expand-btn {
+  top: 2.25rem;
+}
+
+/* Collapsed state: hide bodies, leaving only heading + description visible */
+.bento-section.is-collapsed .bento-grid,
+.bento-section.is-collapsed .bento-action-toolbar,
+.work-section.is-collapsed .projects-grid,
+.work-section.is-collapsed .project-filters,
+.approach-section.is-collapsed .approach-pipeline,
+.about-section.is-collapsed .profile-card,
+.about-section.is-collapsed .profile-links-block,
+.about-section.is-collapsed .about-narrative {
+  display: none !important;
+}
+
+/* Tighten vertical rhythm while collapsed so headers stack compactly */
+.bento-section.is-collapsed,
+.about-section.is-collapsed,
+.work-section.is-collapsed,
+.approach-section.is-collapsed {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.bento-section.is-collapsed .section-header,
+.work-section.is-collapsed .section-header,
+.approach-section.is-collapsed .section-header {
+  margin-bottom: 0;
+}
+.about-section.is-collapsed .about-grid {
+  margin-bottom: 0;
+}
+.about-section.is-collapsed .about-sidebar {
+  margin-bottom: 0;
+}

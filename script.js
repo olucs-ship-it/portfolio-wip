@@ -1454,6 +1454,52 @@
     }, { passive: true });
   }
 
+
+  /* ==========================================================================
+     Collapsible Sections (heading + description, expand button at far right)
+     ========================================================================== */
+  function initSectionCollapsibles() {
+    const buttons = document.querySelectorAll('.section-expand-btn[data-collapse-section]');
+    if (!buttons.length) return;
+
+    function setExpanded(section, btn, expanded) {
+      section.classList.toggle('is-collapsed', !expanded);
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      const base = btn.getAttribute('aria-label').replace(/^(Expand|Collapse) /, '');
+      btn.setAttribute('aria-label', (expanded ? 'Collapse ' : 'Expand ') + base);
+    }
+
+    buttons.forEach(btn => {
+      const section = document.getElementById(btn.getAttribute('data-collapse-section'));
+      if (!section) return;
+      btn.addEventListener('click', () => {
+        setExpanded(section, btn, section.classList.contains('is-collapsed'));
+      });
+    });
+
+    // Auto-expand a collapsed section when a link/hash targets it
+    function expandFromHash() {
+      const id = (window.location.hash || '').replace('#', '');
+      if (!id) return;
+      const section = document.getElementById(id);
+      if (!section || !section.classList.contains('is-collapsed')) return;
+      const btn = section.querySelector('.section-expand-btn[data-collapse-section]');
+      if (btn) setExpanded(section, btn, true);
+    }
+    window.addEventListener('hashchange', expandFromHash);
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute('href').slice(1);
+      const section = document.getElementById(id);
+      if (section && section.classList.contains('is-collapsed')) {
+        const btn = section.querySelector('.section-expand-btn[data-collapse-section]');
+        if (btn) setExpanded(section, btn, true);
+      }
+    });
+    expandFromHash();
+  }
+
   /* ==========================================================================
      14. Lifecycle Initialization
      ========================================================================== */
@@ -1469,6 +1515,7 @@
     initResetHandlers();
     initModals();
     initNavigation();
+    initSectionCollapsibles();
 
     console.info('Atelier Portfolio Engine initialized successfully: Olusegun Immanuel Adeleye');
   });
