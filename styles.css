@@ -2059,18 +2059,6 @@ button {
   color: var(--text-secondary);
 }
 
-.assistant-disclaimer-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
 .chat-messages-area {
   min-height: 260px;
   max-height: 400px;
