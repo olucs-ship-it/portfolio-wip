@@ -716,7 +716,7 @@ button {
   line-height: 1.06;
   letter-spacing: 0.03em;
   color: var(--text-primary);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: 2rem;
 }
 
 .editorial-title-accent {
@@ -753,7 +753,7 @@ button {
   font-size: clamp(1rem, 1.8vw, 1.25rem);
   font-weight: 500;
   color: var(--text-secondary);
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: 2rem;
   letter-spacing: -0.01em;
 }
 
@@ -766,7 +766,7 @@ button {
   color: #262626;
   padding-left: var(--spacing-md);
   border-left: 2px solid var(--text-primary);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: 2rem;
 }
 
 .hero-cta-group {
@@ -774,14 +774,14 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-md);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: 2rem;
 }
 
 .hero-meta-bar {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-xl);
-  padding-top: var(--spacing-lg);
+  padding-top: 0;
   border-top: 1px solid var(--border-light);
 }
 
@@ -3475,7 +3475,7 @@ body {
     animation: none;
   }
 }
-/* --- Hero CTA Buttons - matched dimensions, hero-bg passive, white hover --- */
+/* --- Hero CTA Buttons - matched dimensions, hero-bg passive, theme-aware hover --- */
 .hero-cta-group .hero-btn {
   width: 100%;
   max-width: 280px;
@@ -3489,7 +3489,7 @@ body {
 .hero-cta-group .hero-btn.hero-download {
   background-color: var(--bg-primary) !important;
   color: var(--text-primary) !important;
-  border: 1px solid var(--text-primary) !important;
+  border: 0.5px solid var(--text-primary) !important;
 }
 
 /* Passive (dark mode): hero-section background, white border & text */
@@ -3497,12 +3497,18 @@ body {
 [data-theme="dark"] .hero-cta-group .hero-btn.hero-download {
   background-color: var(--bg-primary) !important;
   color: #FFFFFF !important;
-  border: 1px solid #FFFFFF !important;
+  border: 0.5px solid #FFFFFF !important;
 }
 
-/* Hover & active (both themes): white background, black text & border */
+/* Hover & active (light mode): black background, white text & border */
 .hero-cta-group .hero-btn:hover,
-.hero-cta-group .hero-btn:active,
+.hero-cta-group .hero-btn:active {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+}
+
+/* Hover & active (dark mode): white background, black text & border */
 [data-theme="dark"] .hero-cta-group .hero-btn:hover,
 [data-theme="dark"] .hero-cta-group .hero-btn:active {
   background-color: #FFFFFF !important;
