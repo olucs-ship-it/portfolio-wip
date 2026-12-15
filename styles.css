@@ -3576,6 +3576,48 @@ body {
   border-color: #000000;
 }
 
+/* --- Form action buttons: mirror hero CTA / expand-button states --- */
+/* Passive (light mode): card background, dark text, black border */
+.chat-send-btn,
+.btn-submit {
+  height: 44px;
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 0.5px solid #000000 !important;
+  transition: all var(--transition-normal);
+}
+
+/* Passive (dark mode): card background, white text, --border-light border */
+[data-theme="dark"] .chat-send-btn,
+[data-theme="dark"] .btn-submit {
+  background-color: var(--bg-card) !important;
+  color: #FFFFFF !important;
+  border: 0.5px solid var(--border-light) !important;
+}
+
+/* Hover & active (light mode): black background, white text & border.
+   opacity: 1 cancels SEND's old fade-only hover. */
+.chat-send-btn:hover,
+.chat-send-btn:active,
+.btn-submit:hover,
+.btn-submit:active {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+  opacity: 1;
+}
+
+/* Hover & active (dark mode): white background, black text & border */
+[data-theme="dark"] .chat-send-btn:hover,
+[data-theme="dark"] .chat-send-btn:active,
+[data-theme="dark"] .btn-submit:hover,
+[data-theme="dark"] .btn-submit:active {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  opacity: 1;
+}
+
 /* About section: anchor the circle at the far right of the section */
 .about-expand-anchor {
   position: absolute;
