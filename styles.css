@@ -3472,12 +3472,12 @@ body {
   box-sizing: border-box;
 }
 
-/* Passive (light mode): hero-section background, dark text, --border-light border */
+/* Passive (light mode): hero-section background, dark text, black border */
 .hero-cta-group .hero-btn.btn-primary,
 .hero-cta-group .hero-btn.hero-download {
   background-color: var(--bg-primary) !important;
   color: var(--text-primary) !important;
-  border: 0.5px solid var(--border-light) !important;
+  border: 0.5px solid #000000 !important;
 }
 
 /* Passive (dark mode): hero-section background, white text, --border-light border */
@@ -3521,18 +3521,19 @@ body {
   line-height: 1;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  border: 0.5px solid var(--border-light);
+  border: 0.5px solid #000000;
   transition: all var(--transition-normal);
   z-index: 2;
 }
-/* V-shaped chevron: border-drawn, coloured via currentColor so it follows
-   the hero-CTA-matched passive/hover states of the button automatically. */
+/* V-shaped chevron: border-drawn. Passive arrow is #000000 in light mode
+   (darker for visibility) and #E7E7E2 in dark mode; hover/active returns
+   to currentColor so it follows the button inverted states. */
 .section-expand-btn .expand-arrow {
   display: block;
   width: 9px;
   height: 9px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
   /* Downward V chevron, optically centred within the circle */
   transform: translateY(-2px) rotate(45deg);
   transition: transform var(--transition-normal);
@@ -3540,6 +3541,19 @@ body {
 .section-expand-btn[aria-expanded="true"] .expand-arrow {
   /* Upward chevron when the section is expanded */
   transform: translateY(2px) rotate(225deg);
+}
+[data-theme="dark"] .section-expand-btn .expand-arrow {
+  /* Passive (dark mode): E7E7E2 arrow */
+  border-right-color: #E7E7E2;
+  border-bottom-color: #E7E7E2;
+}
+/* Hover & active (both themes): arrow returns to currentColor */
+.section-expand-btn:hover .expand-arrow,
+.section-expand-btn:active .expand-arrow,
+[data-theme="dark"] .section-expand-btn:hover .expand-arrow,
+[data-theme="dark"] .section-expand-btn:active .expand-arrow {
+  border-right-color: currentColor;
+  border-bottom-color: currentColor;
 }
 /* Passive (dark mode): section background, white arrow, --border-light border */
 [data-theme="dark"] .section-expand-btn {
@@ -3615,7 +3629,12 @@ body {
   white-space: nowrap;
 }
 
-/* About header description (below eyebrow, culled from narrative) */
+/* About heading sits above the description */
+.about-section .editorial-heading {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* About header description (below heading, culled from narrative) */
 .about-section .about-profile-description {
   margin-bottom: var(--spacing-sm);
 }
