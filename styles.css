@@ -766,7 +766,7 @@ button {
   color: #262626;
   padding-left: var(--spacing-md);
   border-left: 2px solid var(--text-primary);
-  margin-bottom: 3rem;
+  margin-bottom: 4rem;
 }
 
 .hero-cta-group {
