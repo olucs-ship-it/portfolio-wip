@@ -311,7 +311,7 @@
     const ambientGlow = document.getElementById('hero-ambient-glow');
     const container = canvas.closest('.hero-visual-card') || canvas;
 
-    container.addEventListener('mousemove', (e) => {
+    const handlePointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
@@ -334,9 +334,9 @@
         const a2 = isDark ? 0.12 : 0.06;
         ambientGlow.style.background = `radial-gradient(circle at ${glowX}% ${glowY}%, rgba(245, 158, 11, ${a1}) 0%, rgba(217, 119, 6, ${a2}) 32%, transparent 70%)`;
       }
-    });
+    };
 
-    container.addEventListener('mouseleave', () => {
+    const handlePointerLeave = () => {
       mouse.active = false;
       if (portraitImg) {
         portraitImg.style.transform = 'translate3d(0, 0, 0)';
@@ -347,7 +347,12 @@
         const a2 = isDark ? 0.12 : 0.06;
         ambientGlow.style.background = `radial-gradient(circle at 50% 36%, rgba(245, 158, 11, ${a1}) 0%, rgba(217, 119, 6, ${a2}) 32%, transparent 70%)`;
       }
-    });
+    };
+
+    container.addEventListener('pointermove', handlePointerMove);
+    container.addEventListener('pointerleave', handlePointerLeave);
+    container.addEventListener('mousemove', handlePointerMove);
+    container.addEventListener('mouseleave', handlePointerLeave);
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
