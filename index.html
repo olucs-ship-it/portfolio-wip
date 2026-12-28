@@ -37,7 +37,7 @@
     href="https://fonts.googleapis.com/css2?family=Road+Rage&family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261215.6">
+  <link rel="stylesheet" href="styles.css?v=20261215.7">
 
   <!-- Apply saved theme before paint to prevent flash of incorrect theme -->
   <script>
@@ -180,34 +180,9 @@
           </div>
         </div>
 
-        <!-- Abstract Interactive Canvas Visual with Studio Portrait & Ambient Glow -->
-        <div class="hero-visual-card" id="hero-visual-container">
-          <div class="visual-canvas-wrapper" id="hero-canvas-wrapper">
-            <!-- Layer 1: Adaptive Ambient Glow Backlight -->
-            <div class="hero-ambient-glow" id="hero-ambient-glow" aria-hidden="true"></div>
-
-            <!-- Layer 2: Orbiting Interactive Canvas Network (Behind Portrait) -->
-            <canvas id="hero-interactive-canvas" width="500" height="642"
-              aria-label="Interactive generative design &amp; agentic node graph canvas"></canvas>
-
-            <!-- Layer 3: Illustrated Avatar + Particle Bridge (Option 3 + Option 4) -->
-            <div class="hero-portrait-wrapper hero-avatar-wrapper" aria-hidden="true">
-              <img src="hero-avatar.jpg" id="hero-portrait-img" class="hero-portrait-img hero-avatar-img"
-                alt="Olusegun Immanuel Adeleye" loading="eager" decoding="async">
-              <div class="hero-particle-bridge">
-                <span class="particle-dot"></span>
-                <span class="particle-dot"></span>
-                <span class="particle-dot"></span>
-                <span class="particle-dot"></span>
-                <span class="particle-dot"></span>
-                <span class="particle-dot"></span>
-              </div>
-            </div>
-
-
-              <span class="canvas-tip">Move cursor or tap to interact with nodes</span>
-            </div>
-          </div>
+        <!-- Generative Agentic Architecture Canvas -->
+        <div class="hero-visual-card hero-visual-transparent" id="hero-visual-container">
+          <div id="agentic-architecture-mount" class="agentic-canvas-mount"></div>
         </div>
       </div>
     </section>
@@ -1488,6 +1463,7 @@
   </div>
 
   <!-- JavaScript Bundle -->
+  <script src="agentic-canvas.js"></script>
   <script src="script.js"></script>
 </body>
 
